@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: gestao-loja-completa
+    env: docker
+    plan: free
+    region: ohio
+    dockerContext: .
+    dockerfilePath: Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: loja-db
+          property: connectionString
+      - key: NODE_ENV
+        value: development
+      - key: PORT
+        value: 3000
+
+databases:
+  - name: loja-db
+    plan: free
+    region: ohio
+    databaseName: gestao_loja
+    user: gestao_user

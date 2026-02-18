@@ -1,0 +1,23 @@
+CREATE TABLE `clients` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`userId` int NOT NULL,
+	`nomeCompleto` varchar(255) NOT NULL,
+	`cpf` varchar(14) NOT NULL,
+	`rg` varchar(15) NOT NULL,
+	`dataNascimento` varchar(10),
+	`nomeMae` varchar(255),
+	`cep` varchar(9) NOT NULL,
+	`nomeRua` varchar(255) NOT NULL,
+	`numeroResidencia` varchar(10) NOT NULL,
+	`complemento` varchar(255),
+	`bairro` varchar(255) NOT NULL,
+	`cidade` varchar(255) NOT NULL,
+	`estado` varchar(2) NOT NULL,
+	`telCelular` varchar(15) NOT NULL,
+	`telFixo` varchar(15),
+	`email` varchar(320),
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `clients_id` PRIMARY KEY(`id`),
+	CONSTRAINT `clients_cpf_unique` UNIQUE(`cpf`)
+);
